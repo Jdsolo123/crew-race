@@ -2,7 +2,7 @@ const C = Core, $ = id => document.getElementById(id);
 const CACHE = "umrt-sheet-v3", MINE = "umrt-me";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const RESULTS = window.RESULTS || [];
-let stages = [], stage = null, data = null, picked = store.get(MINE) || "", shown = null, board = "pct", test = "2x6k-1124";
+let stages = [], stage = null, data = null, picked = store.get(MINE) || "", shown = null, board = "pct", test = "4x10-1127";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cheered = new Set();
 
@@ -192,7 +192,7 @@ function rowerPage(name) {
 ${won.length ? `<h2>Badges</h2><ul class="badges">${won.map((b, i) => `<li class="badge" style="animation-delay:${i * .07}s"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></li>`).join("")}</ul>` : ""}
 <h2>Points by day</h2>${dayBars(p.daily, p.team)}
 <h2>Erg results</h2>${ergs.length ? `${trend(ergs, p.team)}<ul class="list">${ergs.map(e => `<li class="row"><span class="grow"><strong>${e.label} · ${e.date}</strong><span class="muted">${e.rank} of ${e.of} finishers · total ${e.time}</span></span><span class="num">${e.split}<span class="muted"> /500m</span></span></li>`).join("")}</ul>
-<p class="muted">From the coach's result emails, Nov 11 to Nov 24.</p>` : `<div class="card">No finished results for this rower in the Nov 11 to Nov 24 emails.</div>`}`;
+<p class="muted">From the coach's result emails, Nov 11 to Nov 27.</p>` : `<div class="card">No finished results for this rower in the Nov 11 to Nov 27 emails.</div>`}`;
 }
 
 function render() {

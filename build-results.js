@@ -38,5 +38,8 @@ const out = TESTS.map(t => {
   }
   return { id: t.id, label: t.label, date: t.date, rows };
 });
-fs.writeFileSync(__dirname + "/results.js", "window.RESULTS=" + JSON.stringify(out) + ";\n");
+// Keep tests added since (e.g. the Nov 27 4x10) that this dump does not cover.
+global.window = {}; require("./results.js");
+const extra = window.RESULTS.filter(t => !TESTS.some(x => x.id === t.id));
+fs.writeFileSync(__dirname + "/results.js", "window.RESULTS=" + JSON.stringify(out.concat(extra)) + ";\n");
 console.log(out.map(t => `${t.label} ${t.date}: ${t.rows.length} finishers, fastest ${t.rows[0].join(" ")}`).join("\n"));
