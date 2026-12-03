@@ -192,7 +192,7 @@ function rowerPage(name) {
 ${won.length ? `<h2>Badges</h2><ul class="badges">${won.map((b, i) => `<li class="badge" style="animation-delay:${i * .07}s"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></li>`).join("")}</ul>` : ""}
 <h2>Points by day</h2>${dayBars(p.daily, p.team)}
 <h2>Erg results</h2>${ergs.length ? `${trend(ergs, p.team)}<ul class="list">${ergs.map(e => `<li class="row"><span class="grow"><strong>${e.label} · ${e.date}</strong><span class="muted">${e.rank} of ${e.of} finishers · total ${e.time}</span></span><span class="num">${e.split}<span class="muted"> /500m</span></span></li>`).join("")}</ul>
-<p class="muted">From the coach's result emails, Nov 11 to Nov 27.</p>` : `<div class="card">No finished results for this rower in the Nov 11 to Nov 27 emails.</div>`}`;
+<p class="muted">From the coach's result emails, Nov 11 to Dec 1.</p>` : `<div class="card">No finished results for this rower in the Nov 11 to Dec 1 emails.</div>`}`;
 }
 
 function render() {
