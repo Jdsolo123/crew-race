@@ -1,4 +1,5 @@
-/* One deliberate look: night-game Michigan blue, maize, chunky arcade edges. */
+/* One look: night-game Michigan blue and maize. Boats and buttons are the loud parts;
+   everything else is flat panels with a hairline, so the race reads first. */
 :root{--navy:#041a33;--blue:#00274c;--panel:#0b3260;--ink:#03111f;--maize:#ffcb05;--fg:#f4f8ff;--muted:#a9c1e0;
 --CHUDS:#ff7a45;--DiH:#ffcb05;--EUGH:#45e0c8;
 --head:"Barlow Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,sans-serif;color-scheme:dark}
@@ -21,7 +22,7 @@ a{color:inherit;text-decoration:none}
 .toggle button{font-size:19px;background:var(--panel);color:var(--fg);box-shadow:0 4px 0 var(--ink)}
 .toggle button[aria-pressed="true"]{background:var(--maize);color:var(--blue)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.badge{background:var(--maize);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:10px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) backwards}
+.badge{background:var(--maize);color:var(--ink);border:0;border-radius:4px;padding:10px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) backwards}
 .badge b{display:block;font:italic 900 22px/1 var(--head);text-transform:uppercase}
 .badge span{font-size:12px;font-weight:600}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -30,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .chart .soft{fill:var(--muted);font-weight:400;font-size:11px}
 .toggle.stages{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin:18px 0 0}
 .stage-name{margin-top:18px}
-.link{display:block;text-align:center;margin-top:14px}
+.link{display:block;margin-top:14px}
 .link span{font:italic 900 24px var(--head);text-transform:uppercase;color:var(--maize)}
 .confetti{position:fixed;top:-12px;width:9px;height:15px;z-index:20;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(720deg)}}
@@ -45,15 +46,15 @@ a.row:active,a.card:active,a.step:active{transform:scale(.97)}
 h1,h2,h3{font-family:var(--head);font-style:italic;font-weight:900;line-height:.95;margin:0;text-transform:uppercase}
 h1{font-size:clamp(48px,14vw,86px);text-shadow:4px 4px 0 var(--ink)}
 h1 em{color:var(--maize);font-style:inherit}
-h2{font-size:34px;margin:34px 0 12px;text-shadow:3px 3px 0 var(--ink)}
+h2{font-size:34px;margin:34px 0 12px}
 h3{font-size:26px}
 .status{margin:10px 0 0;font-size:14px;color:var(--muted)}
 
-.card{background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:16px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:16px}
 .muted{color:var(--muted);font-size:14px;margin:4px 0}
 
 /* race course */
-.course{margin-top:18px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 var(--ink);background:#0a5c96}
+.course{margin-top:18px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:#0a5c96}
 .lane{display:block;position:relative;padding:10px 12px 8px;border-bottom:5px dotted var(--maize);
  background:#0a5c96 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20q15-8 30 0t30 0t30 0t30 0' fill='none' stroke='%237fd0ff' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E");
  animation:water 3s linear infinite}
@@ -90,11 +91,11 @@ h3{font-size:26px}
 .team-tag .mascot{width:76px;height:76px}
 .teams .mascot{width:100%;height:auto;aspect-ratio:1}
 .title .mascot{width:132px;height:132px}
-.team-photo{display:block;width:100%;height:auto;margin-top:14px;border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
+.team-photo{display:block;width:100%;height:auto;margin-top:14px;border-radius:6px}
 
 /* you */
 label{display:block;font-weight:700;margin-bottom:6px}
-select,button{font:600 16px var(--body);min-height:48px;border-radius:12px;border:3px solid var(--ink);padding:8px 12px;width:100%}
+select,button{font:600 16px var(--body);min-height:48px;border-radius:6px;border:3px solid var(--ink);padding:8px 12px;width:100%}
 select{background:#fff;color:var(--ink)}
 button{background:var(--maize);color:var(--blue);cursor:pointer;box-shadow:0 5px 0 var(--ink);font:italic 900 22px var(--head);text-transform:uppercase}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
@@ -114,7 +115,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
 .step{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .step .who{font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
-.block{width:100%;border:3px solid var(--ink);border-radius:12px 12px 0 0;color:var(--ink);font:italic 900 40px/1 var(--head);padding-top:8px}
+.block{width:100%;border:0;border-radius:4px 4px 0 0;color:var(--ink);font:italic 900 40px/1 var(--head);padding-top:8px}
 .block small{display:block;font-size:18px}
 .p1 .block{height:122px;background:var(--maize)}
 .p2 .block{height:96px;background:#dce6f2}
@@ -122,11 +123,11 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 
 /* lists */
 .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.row{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px;background:var(--panel);border:3px solid var(--ink);border-radius:14px}
+.row{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px;background:var(--panel);border-radius:6px}
 .row .grow{flex:1;min-width:0}
 .row strong{display:block;overflow-wrap:anywhere}
 .row .num{font:italic 900 24px var(--head);font-variant-numeric:tabular-nums;text-align:right}
-.bar{display:block;height:9px;border-radius:9px;background:var(--ink);overflow:hidden;margin-top:5px}
+.bar{display:block;height:8px;border-radius:0;background:var(--ink);overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;background:var(--c)}
 .teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .teams a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;font:italic 900 24px var(--head)}
@@ -136,13 +137,13 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .title{display:flex;align-items:center;gap:14px}
 .title>div{min-width:0}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.stat{background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:10px;text-align:center}
+.stat{background:var(--panel);border-top:3px solid var(--maize);padding:10px 12px}
 .stat b{display:block;font:italic 900 32px/1 var(--head);font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
 .days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:end;text-align:center;height:170px}
 .day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--muted)}
 .day b{font:italic 900 22px var(--head);color:var(--fg)}
-.day i{display:block;background:var(--c);border:2px solid var(--ink);border-radius:8px 8px 0 0;min-height:4px}
+.day i{display:block;background:var(--c);border-radius:2px 2px 0 0;min-height:4px}
 
 @media (prefers-reduced-motion:reduce){.lane,.oar,.blade,.puddle,.body,.surge,.wake,.runner,.badge{animation:none}.confetti{display:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none}}
